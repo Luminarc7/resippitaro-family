@@ -19,7 +19,7 @@ button{font:inherit;font-weight:700;width:100%;min-height:48px;margin-top:8px;bo
 <label class="c"><input type="checkbox" id="r">この端末で覚えておく(自分の端末だけ)/ Remember on this device (only your own)</label>
 <button id="b">ひらく / Open</button><p id="m" role="alert"></p></form>
 </main><script>
-const INFO={"salt": "mSKNi79opIBXHVg+WxE4Gw==", "n": 600000, "v": "247f1e1f2d44"},NAME='resippitaro-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const INFO={"salt": "MUc52QNx0Df2ukne6pqfIw==", "n": 600000, "v": "df388d58509c"},NAME='resippitaro-key',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let data;const file=()=>data||=fetch('recipes.enc?v='+INFO.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{data=null;throw{net:1}});
 const open=async raw=>{const buf=await file(),k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},k,new Uint8Array(buf,12)))};
